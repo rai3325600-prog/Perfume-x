@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Royal Aura Perfumes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#D4AF37">
+
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:black;color:white;text-align:center;}
+header{background:#000;padding:15px;color:#D4AF37;}
+nav a{color:white;margin:0 10px;text-decoration:none;}
+section{display:none;padding:20px;}
+section.active{display:block;}
+.hero{height:60vh;display:flex;flex-direction:column;justify-content:center;}
+button{background:#D4AF37;border:none;padding:10px 15px;margin:10px;cursor:pointer;}
+.products{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.card{background:#111;padding:20px;width:220px;border-radius:10px;}
+input{padding:10px;margin:10px;width:90%;}
+.lang{position:fixed;top:10px;right:10px;}
+.gold{color:#D4AF37;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Royal Aura</h1>
+<nav>
+<a href="#" onclick="show('home')">Home</a>
+<a href="#" onclick="show('shop')">Shop</a>
+<a href="#" onclick="show('login')">Login</a>
+<a href="#" onclick="show('admin')">Admin</a>
+</nav>
+</header>
+
+<div class="lang">
+<button onclick="setLang('en')">EN</button>
+<button onclick="setLang('hi')">HI</button>
+</div>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h2 id="title">Luxury Fragrance for Royal Souls</h2>
+<p id="desc">Experience premium perfumes crafted for elegance and power.</p>
+<button onclick="show('shop')" id="btn">Shop Now</button>
+</div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+<h2 class="gold">Luxury Perfumes</h2>
+<div class="products" id="products"></div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<h2 class="gold">Login / Signup</h2>
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Login</button>
+<p>New User?</p>
+<input placeholder="Name">
+<input placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Signup</button>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+<h2 class="gold">Admin Panel</h2>
+<input placeholder="Perfume Name">
+<input placeholder="Price">
+<button>Add Product</button>
+<p>Orders will appear here</p>
+</section>
+
+<!-- Manifest for PWA -->
+<script>
+/* Navigation */
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* Products */
+const products = [
+{name:"Midnight Oud", price:2499},
+{name:"Royal Rose", price:1999},
+{name:"Ocean Elite", price:1799}
+];
+
+document.getElementById("products").innerHTML =
+products.map(p=>`
+<div class="card">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="alert('Order placed (COD)')">Cash on Delivery</button>
+</div>
+`).join("");
+
+/* Language */
+function setLang(l){
+if(l==="hi"){
+title.innerText="शाही लोगों के लिए लक्ज़री खुशबू";
+desc.innerText="प्रीमियम और लंबे समय तक टिकने वाली खुशबू।";
+btn.innerText="अभी खरीदें";
+}else{
+title.innerText="Luxury Fragrance for Royal Souls";
+desc.innerText="Experience premium perfumes crafted for elegance and power.";
+btn.innerText="Shop Now";
+}
+}
+
+/* PWA Service Worker */
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
